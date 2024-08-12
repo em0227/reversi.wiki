@@ -24,7 +24,6 @@
 | `player1_color`       | string      | not null          |
 | `player2_id`       | UUID      | not null          |
 | `player2_color`       | string      | not null          |
-| `board`       | bytea      | not null          |
 | `created_at`  | datetime  | not null                       |
 | `updated_at`  | datetime  |                  |
 
@@ -37,6 +36,9 @@
 | `id`          | UUID   | not null, primary key          |
 | `game_id`       | UUID      | not null          |
 | `player_id`       | UUID     |          |
-| `board_id`       | bytea      | not null          |
 | `created_at`  | datetime  | not null                       |
 | `updated_at`  | datetime  |                        |
+
+- tiles are dependent on a game
+- a tile may not have been assigned to a player, so player_id could be null
+
