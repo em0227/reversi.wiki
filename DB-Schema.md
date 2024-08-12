@@ -41,4 +41,4 @@
 
 - tiles are dependent on a game
 - a tile may not have been assigned to a player, so player_id could be null
-
+- still thinking should I put player_id or the color as the column
