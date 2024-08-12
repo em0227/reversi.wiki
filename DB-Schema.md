@@ -3,13 +3,13 @@
 
 |   column name   | data type |          details          |
 |:---------------:|:---------:|:-------------------------:|
-| `id`              | string   | not null, primary key     |
+| `id`              | UUID   | not null, primary key     |
 | `email`           | string    | not null, indexed, unique |
 | `name`            | string    | not null, indexed         |
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
 | `created_at`      | datetime  | not null                  |
-| `updated_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  |               |
 
 - index on `id`, UUID
 - index on `email`, `unique: true`
@@ -19,12 +19,24 @@
 ## games
 | column name | data type |             details            |
 |:-----------:|:---------:|:------------------------------:|
-| `id`          | integer   | not null, primary key          |
-| `player1_id`       | string      | not null          |
-| `player2_id`       | string      | not null          |
+| `id`          | UUID   | not null, primary key          |
+| `player1_id`       | UUID      | not null          |
+| `player1_color`       | string      | not null          |
+| `player2_id`       | UUID      | not null          |
+| `player2_color`       | string      | not null          |
 | `board`       | bytea      | not null          |
 | `created_at`  | datetime  | not null                       |
-| `updated_at`  | datetime  | not null                       |
+| `updated_at`  | datetime  |                  |
 
-- `player1_id` & `player2_id` references players
-- still checking what data type should the board be
+- index on `id`, UUID
+- `player1_id` & `player2_id` references players, and there should only be 2 players for 1 game
+
+## tile
+| column name | data type |             details            |
+|:-----------:|:---------:|:------------------------------:|
+| `id`          | UUID   | not null, primary key          |
+| `game_id`       | UUID      | not null          |
+| `player_id`       | UUID     |          |
+| `board_id`       | bytea      | not null          |
+| `created_at`  | datetime  | not null                       |
+| `updated_at`  | datetime  |                        |
