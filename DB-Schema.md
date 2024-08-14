@@ -42,7 +42,7 @@
 | `updated_at`  | datetime  |      
 
 - boards are dependent on a game
-- board will be something like a 2d array with tiles, ex: [[tile, tile],[tile, tile]]
+- board will be something like a 2d array with tiles, ex: `[[tile, tile],[tile, tile]]`
 
 ## tile
 | column name | data type |             details            |
