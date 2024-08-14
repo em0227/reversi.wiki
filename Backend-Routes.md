@@ -6,7 +6,7 @@ v1
 
 ## games
 - `GET /api/games/:id` - returns the information for a game: 1. game state, 2, current player, 3. winner, 4. board/tiles, 5. player 1 & 2 and their colors.
-- `POST /api/games` - creates a new game (new board, state change to "started", and assigned players data).
+- `POST /api/games` - creates a new game (new board, state change to "started", and assigned players data), and return the new game.
 - `PATCH /api/games/:id` - update a game, and return new current player, new state/winner, updated board/tiles.
 
 - update game route will accept a pos (x, y) representing player's move and a the player id.
