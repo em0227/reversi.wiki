@@ -30,7 +30,7 @@
 
 - index on `id`, UUID
 - `player1_id` & `player2_id` references players, and there should only be 2 players for 1 game
-- state could be: "started", "on-going", "end"
+- state could be: "pending player", "started", "on-going", "end"
 
 ## tile
 | column name | data type |             details            |
