@@ -6,8 +6,6 @@
 | `id`              | UUID   | not null, primary key     |
 | `email`           | string    | not null, indexed, unique |
 | `name`            | string    | not null, indexed         |
-| `password_digest` | string    | not null                  |
-| `session_token`   | string    | not null, indexed, unique |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  |               |
 
@@ -24,6 +22,8 @@
 | `player1_color`       | string      | not null          |
 | `player2_id`       | UUID      | not null          |
 | `player2_color`       | string      | not null          |
+| `state`       | string      |    not null      |
+| `winner`       | UUID      |         |
 | `created_at`  | datetime  | not null                       |
 | `updated_at`  | datetime  |                  |
 
