@@ -12,7 +12,7 @@
 - index on `id`, UUID
 - index on `email`, `unique: true`
 - index on `name`
-- index on `session_token`, `unique: true`
+- v2 when there is login form, will add password_digest and session_token columns
 
 ## games
 | column name | data type |             details            |
@@ -23,6 +23,7 @@
 | `player2_id`       | UUID      | not null          |
 | `player2_color`       | string      | not null          |
 | `current_player`       | UUID      |    not null      |
+| `board_id`       | UUID      |    not null      |
 | `state`       | string      |    not null      |
 | `winner`       | UUID      |         |
 | `created_at`  | datetime  | not null                       |
@@ -32,15 +33,27 @@
 - `player1_id` & `player2_id` references players, and there should only be 2 players for 1 game
 - state could be: "pending player", "started", "on-going", "end"
 
-## tile
+## board (is board needed?)
 | column name | data type |             details            |
 |:-----------:|:---------:|:------------------------------:|
 | `id`          | UUID   | not null, primary key          |
 | `game_id`       | UUID      | not null          |
-| `player_id`       | UUID     |          |
+| `created_at`  | datetime  | not null                       |
+| `updated_at`  | datetime  |      
+
+- boards are dependent on a game
+- board will be something like a 2d array with tiles, ex: [[tile, tile],[tile, tile]]
+
+## tile
+| column name | data type |             details            |
+|:-----------:|:---------:|:------------------------------:|
+| `id`          | UUID   | not null, primary key          |
+| `board_id`       | UUID      | not null          |
+| `row_index`       | number     |  not null          |
+| `column_index`       | number     |  not null          |
+| `color`       | string     |          |
 | `created_at`  | datetime  | not null                       |
 | `updated_at`  | datetime  |                        |
 
-- tiles are dependent on a game
-- a tile may not have been assigned to a player, so player_id could be null
-- still thinking should I put player_id or the color as the column
+- tiles are dependent on a board
+- a tile may not have been assigned to a color, so color could be null
