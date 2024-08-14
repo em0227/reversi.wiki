@@ -33,27 +33,14 @@
 - `player1_id` & `player2_id` references players, and there should only be 2 players for 1 game
 - state could be: "pending player", "started", "on-going", "end"
 
-## board (is board needed?)
+## board 
 | column name | data type |             details            |
 |:-----------:|:---------:|:------------------------------:|
 | `id`          | UUID   | not null, primary key          |
 | `game_id`       | UUID      | not null          |
+| `board`  | text[][]  | not null                       |
 | `created_at`  | datetime  | not null                       |
 | `updated_at`  | datetime  |      
 
 - boards are dependent on a game
-- board will be something like a 2d array with tiles, ex: `[[tile, tile],[tile, tile]]`
-
-## tile
-| column name | data type |             details            |
-|:-----------:|:---------:|:------------------------------:|
-| `id`          | UUID   | not null, primary key          |
-| `board_id`       | UUID      | not null          |
-| `row_index`       | number     |  not null          |
-| `column_index`       | number     |  not null          |
-| `color`       | string     |          |
-| `created_at`  | datetime  | not null                       |
-| `updated_at`  | datetime  |                        |
-
-- tiles are dependent on a board
-- a tile may not have been assigned to a color, so color could be null
+- board will be something like a 2d array with tiles, ex: `[['', 'black'],['white', '']]`
