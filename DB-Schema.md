@@ -22,6 +22,7 @@
 | `player1_color`       | string      | not null          |
 | `player2_id`       | UUID      | not null          |
 | `player2_color`       | string      | not null          |
+| `current_player`       | UUID      |    not null      |
 | `state`       | string      |    not null      |
 | `winner`       | UUID      |         |
 | `created_at`  | datetime  | not null                       |
@@ -29,6 +30,7 @@
 
 - index on `id`, UUID
 - `player1_id` & `player2_id` references players, and there should only be 2 players for 1 game
+- state could be: "started", "on-going", "end"
 
 ## tile
 | column name | data type |             details            |
