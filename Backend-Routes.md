@@ -9,5 +9,5 @@ v1
 - `POST /api/games` - creates a new game (new board, state change to "started", and assigned players data), and return the new game.
 - `PATCH /api/games/:id` - update a game, and return new current player, new state/winner, updated board/tiles.
 
-- update game route will accept a pos (x, y) representing player's move and a the player id.
-- update game only happens when current game state !== "end"
+update game route will accept a pos (x, y) representing player's move and a the player id.
+update game only happens when current game state !== "end"
