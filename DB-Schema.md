@@ -4,7 +4,6 @@
 |   column name   | data type |          details          |
 |:---------------:|:---------:|:-------------------------:|
 | `id`              | UUID   | not null, primary key     |
-| `email`           | string    | not null, indexed, unique |
 | `name`            | string    | not null, indexed         |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  |               |
